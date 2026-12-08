@@ -33,7 +33,18 @@ Cuando se enciende una fuente, la energía crece hasta alcanzar un equilibrio en
 
 ## 2. Tiempo de reverberación (RT60)
 
-Es el tiempo, en segundos, correspondiente a una disminución de 60 dB del nivel sonoro durante el decaimiento. En la práctica suele estimarse extrapolando un tramo menor de la curva.
+Es el tiempo, en segundos, correspondiente a una disminución de 60 dB del nivel sonoro durante el decaimiento. En la práctica no siempre podemos medir los 60 dB completos de caída, porque el ruido ambiental puede ocultar la parte final del decaimiento.
+
+!!! example "¿Qué significa extrapolar?"
+    Imagina que el nivel inicial de referencia es 85 dB. Para observar una caída completa de 60 dB tendríamos que llegar a 25 dB. Pero si el ruido ambiental está en 40 dB, la parte final del decaimiento quedará enmascarada.
+
+    REW analiza un tramo de la caída que puede medir con suficiente fiabilidad y estima cuánto tardaría el nivel en disminuir 60 dB si mantuviera esa misma pendiente. A esto se le llama **extrapolar**.
+
+    **Analogía:** si un automóvil recorre 20 km en 10 minutos a velocidad constante, podemos estimar que recorrerá 60 km en 30 minutos sin observar todo el recorrido.
+
+    **Ejemplo acústico:** si el nivel disminuye 20 dB en 0.2 segundos, y el decaimiento mantiene la misma pendiente, la caída equivalente a 60 dB tardaría 0.6 segundos. Esta es la idea del T20.
+
+    REW realiza un ajuste lineal sobre el tramo correspondiente. Si la pendiente cambia o la medición tiene demasiado ruido, la estimación puede no representar bien todo el decaimiento.
 
 Una caída de 60 dB equivale a una reducción de energía de un millón de veces. No implica necesariamente que el sonido se vuelva inaudible.
 
