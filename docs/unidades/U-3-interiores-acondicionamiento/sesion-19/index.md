@@ -15,7 +15,17 @@ La reverberación es la persistencia del sonido después de apagar la fuente, pr
 | Eco | Reflexión percibida como una repetición separada. |
 | Reverberación | Reflexiones densas que forman una cola sonora. |
 
+!!! tip "Analogía: una pelota que rebota"
+    Imagina una pelota que sueltas sobre un piso de cemento. Continúa rebotando, cada vez con menos energía. Si la sueltas sobre un colchón, los rebotes desaparecen mucho antes. Las paredes duras se parecen al cemento y los materiales absorbentes al colchón. El sonido no es una pelota, pero la analogía ayuda a entender cómo pierde energía en cada reflexión.
+
+    **Experimento:** da una palmada en un baño y otra en una habitación con cortinas y muebles. ¿Dónde se escucha una cola más larga?
+
 Cuando se enciende una fuente, la energía crece hasta alcanzar un equilibrio entre la energía aportada y la que se pierde. Al apagarla, la energía disminuye progresivamente por absorción y transmisión.
+
+!!! tip "Analogía: un recipiente con agua"
+    Abre un grifo sobre un recipiente que tiene un desagüe. Al principio sube el nivel de agua; si la entrada y la salida se equilibran, el nivel se estabiliza. Cuando cierras el grifo, el recipiente comienza a vaciarse.
+
+    El grifo representa la fuente sonora; el agua almacenada, la energía sonora de la sala; el desagüe, las pérdidas de energía. Un desagüe mayor representa mayor absorción. La analogía explica el proceso, no la forma matemática exacta del decaimiento.
 
 [🎛️ **Abrir simulación interactiva — Llena y vacía la sala**](../../../simulacion/reverberacion.html){ .md-button }
 
@@ -26,6 +36,13 @@ Cuando se enciende una fuente, la energía crece hasta alcanzar un equilibrio en
 Es el tiempo, en segundos, correspondiente a una disminución de 60 dB del nivel sonoro durante el decaimiento. En la práctica suele estimarse extrapolando un tramo menor de la curva.
 
 Una caída de 60 dB equivale a una reducción de energía de un millón de veces. No implica necesariamente que el sonido se vuelva inaudible.
+
+!!! example "RT60: el cronómetro de la cola sonora"
+    Imagina dos habitaciones donde das la misma palmada. En una, el nivel cae 60 dB en 0.3 segundos; en la otra, en 2 segundos. La segunda conserva la energía sonora durante más tiempo.
+
+    Si el nivel inicial de referencia fuera 90 dB, una caída de 60 dB correspondería a 30 dB, no a 0 dB. El RT60 mide una diferencia de nivel, no el tiempo hasta el silencio absoluto.
+
+    En un DAW, piensa en el control **Decay** de una reverberación artificial: un tiempo mayor produce una cola más persistente. No todos los plugins definen ese control exactamente como RT60.
 
 ### Fórmula de Sabine
 
@@ -39,6 +56,8 @@ RT60 \approx 0.161\frac{V}{A}, \qquad A=\sum_i \alpha_i S_i
 
 **Ejemplo:** para V = 80 m³ y A = 40 m² sabin, RT60 ≈ 0.32 s. Si duplicamos la absorción manteniendo el volumen, el resultado se reduce a 0.16 s.
 
+**Volviendo al recipiente:** si aumenta la cantidad de energía que puede almacenar la sala (mayor volumen, manteniendo la absorción), el decaimiento se prolonga. Si aumenta la absorción (como ampliar el desagüe), el decaimiento se acorta.
+
 Sabine es una aproximación para campos razonablemente difusos. La medición permite evaluar el comportamiento real por bandas de frecuencia.
 
 ## 3. Interpretar EDT, T20 y T30 en REW
@@ -50,6 +69,23 @@ REW obtiene la curva de decaimiento energético a partir de la respuesta impulsi
 | EDT | 0 a −10 dB | ×6 | Decaimiento inicial, relacionado con la percepción de reverberación. |
 | T20 | −5 a −25 dB | ×3 | Estimación del tiempo de reverberación con menor exigencia de rango dinámico que T30. |
 | T30 | −5 a −35 dB | ×2 | Estimación con un tramo más largo; requiere suficiente relación señal/ruido. |
+
+!!! tip "Analogía: bajar una pendiente"
+    Imagina una carretera que desciende 60 metros de altura. Si conoces la velocidad vertical de descenso en un tramo recto, puedes estimar cuánto tardarías en bajar los 60 metros sin recorrerlos completamente.
+
+    - **EDT:** observas el primer tramo de 10 metros de desnivel.
+    - **T20:** observas un tramo de 20 metros, después de los primeros 5.
+    - **T30:** observas un tramo de 30 metros, también después de los primeros 5.
+
+    Los tres estiman el tiempo para bajar 60 metros. Si la pendiente cambia, las estimaciones pueden ser diferentes. En REW los metros de desnivel de esta analogía son decibelios de caída, y el tiempo se expresa en segundos.
+
+    | Tramo observado (ejemplo ideal) | Tiempo del tramo | Tiempo equivalente a 60 dB |
+    |---|---|---|
+    | 10 dB (EDT) | 0.10 s | 0.60 s |
+    | 20 dB (T20) | 0.20 s | 0.60 s |
+    | 30 dB (T30) | 0.30 s | 0.60 s |
+
+    Si el ruido de fondo oculta la parte final de la caída, REW puede no disponer de un tramo fiable para T30. No se debe interpretar un dato ausente como cero.
 
 **Ejemplo idealizado:** si el tramo de 20 dB utilizado por T20 dura 0.20 s, T20 = 0.60 s. El resultado mostrado por REW ya está extrapolado: no debe multiplicarse otra vez.
 
@@ -72,6 +108,11 @@ Valores didácticos orientativos en frecuencias medias, tomados como referencia 
 | Sala de conciertos sinfónicos | 1.8–2.2 s |
 
 En producción musical buscamos un decaimiento adecuado al uso, no eliminar toda reverberación. En recintos pequeños las bajas frecuencias pueden estar dominadas por modos; conviene estudiarlas también con Waterfall o Decay.
+
+!!! example "Del concepto a la música: un bombo y un hi-hat"
+    Imagina que tocas un bombo y un hi-hat y ambos dejan de sonar al mismo tiempo. Si los graves decaen más lentamente que los agudos, la sala conserva la energía del bombo durante más tiempo. Esto puede hacer que los golpes sucesivos se solapen.
+
+    En una de las mediciones reales del aula, T20 a 125 Hz fue 1.759 s y a 1 kHz fue 0.559 s. La estimación de decaimiento en la banda de 125 Hz es aproximadamente tres veces mayor. En graves, hay que comprobar si se trata de resonancias modales antes de interpretarlo como reverberación difusa.
 
 ## 5. Práctica: diagnóstico acústico del aula
 
@@ -97,6 +138,9 @@ Archivo **Acustica 7mo.mdat**, obtenido en la práctica anterior y entregado por
 | 2000 | | | |
 | 4000 | | | |
 | 8000 | | | |
+
+!!! tip "Overlays: superponer fotografías"
+    El gráfico RT60 normal muestra distintos indicadores de una misma medición. Overlays permite superponer el mismo indicador (por ejemplo, T20) de distintas mediciones, como comparar fotografías tomadas desde distintos puntos del aula. Si un comportamiento se repite, merece especial atención; si cambia, investiga la posición y las condiciones de medición.
 
 ### Preguntas de análisis
 
